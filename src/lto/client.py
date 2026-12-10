@@ -1,22 +1,22 @@
-"""Main client — entry point for all Ito API interactions."""
+"""Main client — entry point for all Lto API interactions."""
 
 from __future__ import annotations
 
-from ito._http import DEFAULT_BASE_URL, DEFAULT_TIMEOUT, MAX_RETRIES, HttpTransport
-from ito.resources.backtests import Backtests
-from ito.resources.baskets import Baskets
-from ito.resources.data import Data
-from ito.resources.markets import Markets
+from lto._http import DEFAULT_BASE_URL, DEFAULT_TIMEOUT, MAX_RETRIES, HttpTransport
+from lto.resources.backtests import Backtests
+from lto.resources.baskets import Baskets
+from lto.resources.data import Data
+from lto.resources.markets import Markets
 
 
-class ItoClient:
-    """Ito Markets API client.
+class LtoClient:
+    """Lto Markets API client.
 
     Usage::
 
-        from ito import ItoClient
+        from lto import LtoClient
 
-        client = ItoClient("ito_...")
+        client = LtoClient("ito_...")
 
         # Baskets
         baskets = client.baskets.list()
@@ -43,8 +43,8 @@ class ItoClient:
         )
 
     Args:
-        api_key: Your Ito API key (starts with 'ito_').
-        base_url: API base URL (default: https://itomarkets.com/api/v1).
+        api_key: Your Lto API key (starts with 'ito_').
+        base_url: API base URL (default: https://ltomarkets.com/api/v1).
         timeout: Request timeout in seconds (default: 30).
         max_retries: Max retry attempts for transient errors (default: 3).
     """
@@ -71,11 +71,11 @@ class ItoClient:
         """Close the underlying HTTP connection pool."""
         self._http.close()
 
-    def __enter__(self) -> "ItoClient":
+    def __enter__(self) -> "LtoClient":
         return self
 
     def __exit__(self, *_: object) -> None:
         self.close()
 
     def __repr__(self) -> str:
-        return f"ItoClient(base_url={self._http._base_url!r})"
+        return f"LtoClient(base_url={self._http._base_url!r})"

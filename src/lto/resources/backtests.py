@@ -5,7 +5,7 @@ from __future__ import annotations
 import time
 from typing import Any
 
-from ito._http import HttpTransport
+from lto._http import HttpTransport
 
 
 class Backtests:

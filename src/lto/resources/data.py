@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from ito._http import HttpTransport
+from lto._http import HttpTransport
 
 
 class Data:

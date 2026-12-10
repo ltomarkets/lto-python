@@ -1,4 +1,4 @@
-"""Tests for the Ito SDK client — validates request construction and error handling."""
+"""Tests for the Lto SDK client — validates request construction and error handling."""
 
 from __future__ import annotations
 
@@ -6,22 +6,22 @@ import pytest
 import httpx
 import respx
 
-from ito import ItoClient, ItoAuthError, ItoNotFoundError, ItoRateLimitError, ItoValidationError
+from lto import LtoClient, LtoAuthError, LtoNotFoundError, LtoRateLimitError, LtoValidationError
 
 
-BASE = "https://itomarkets.com/api/v1"
+BASE = "https://ltomarkets.com/api/v1"
 
 
 @pytest.fixture
 def client():
-    c = ItoClient("ito_test_key_123", max_retries=0)
+    c = LtoClient("ito_test_key_123", max_retries=0)
     yield c
     c.close()
 
 
 class TestBaskets:
     @respx.mock
-    def test_list(self, client: ItoClient):
+    def test_list(self, client: LtoClient):
         respx.get(f"{BASE}/baskets").mock(
             return_value=httpx.Response(200, json={
                 "success": True, "data": [{"basket_id": "ai-frontier"}], "meta": {"total": 1}
@@ -32,7 +32,7 @@ class TestBaskets:
         assert result["data"][0]["basket_id"] == "ai-frontier"
 
     @respx.mock
-    def test_get(self, client: ItoClient):
+    def test_get(self, client: LtoClient):
         respx.get(f"{BASE}/baskets/ai-frontier").mock(
             return_value=httpx.Response(200, json={
                 "success": True, "data": {"basket_id": "ai-frontier", "name": "AI Frontier"}
@@ -42,7 +42,7 @@ class TestBaskets:
         assert result["data"]["name"] == "AI Frontier"
 
     @respx.mock
-    def test_price(self, client: ItoClient):
+    def test_price(self, client: LtoClient):
         respx.get(f"{BASE}/baskets/ai-frontier/price").mock(
             return_value=httpx.Response(200, json={
                 "success": True, "data": {"current_price": 42.5}
@@ -52,7 +52,7 @@ class TestBaskets:
         assert result["data"]["current_price"] == 42.5
 
     @respx.mock
-    def test_history(self, client: ItoClient):
+    def test_history(self, client: LtoClient):
         respx.get(f"{BASE}/baskets/ai-frontier/history").mock(
             return_value=httpx.Response(200, json={
                 "success": True, "data": {"basket_prices": [42.1, 42.3]}
@@ -62,7 +62,7 @@ class TestBaskets:
         assert len(result["data"]["basket_prices"]) == 2
 
     @respx.mock
-    def test_metrics(self, client: ItoClient):
+    def test_metrics(self, client: LtoClient):
         respx.get(f"{BASE}/baskets/ai-frontier/metrics").mock(
             return_value=httpx.Response(200, json={
                 "success": True, "data": {"volatility": 11.4}
@@ -72,7 +72,7 @@ class TestBaskets:
         assert result["data"]["volatility"] == 11.4
 
     @respx.mock
-    def test_underlyers(self, client: ItoClient):
+    def test_underlyers(self, client: LtoClient):
         respx.get(f"{BASE}/baskets/ai-frontier/underlyers").mock(
             return_value=httpx.Response(200, json={
                 "success": True, "data": {"underlyers": [{"identifier": "m1", "weight": 0.5}]}
@@ -84,7 +84,7 @@ class TestBaskets:
 
 class TestMarkets:
     @respx.mock
-    def test_search(self, client: ItoClient):
+    def test_search(self, client: LtoClient):
         respx.get(f"{BASE}/markets/search").mock(
             return_value=httpx.Response(200, json={
                 "success": True, "data": [{"market_id": "will-x-happen"}]
@@ -94,7 +94,7 @@ class TestMarkets:
         assert result["data"][0]["market_id"] == "will-x-happen"
 
     @respx.mock
-    def test_get(self, client: ItoClient):
+    def test_get(self, client: LtoClient):
         respx.get(f"{BASE}/markets/will-x-happen").mock(
             return_value=httpx.Response(200, json={
                 "success": True, "data": {"market_id": "will-x-happen", "status": "open"}
@@ -104,7 +104,7 @@ class TestMarkets:
         assert result["data"]["status"] == "open"
 
     @respx.mock
-    def test_history(self, client: ItoClient):
+    def test_history(self, client: LtoClient):
         respx.get(f"{BASE}/markets/will-x-happen/history").mock(
             return_value=httpx.Response(200, json={
                 "success": True, "data": {"series": [{"date": "2026-01-01", "close_price": 0.55}]}
@@ -116,7 +116,7 @@ class TestMarkets:
 
 class TestData:
     @respx.mock
-    def test_orderbook(self, client: ItoClient):
+    def test_orderbook(self, client: LtoClient):
         respx.get(f"{BASE}/data/orderbook").mock(
             return_value=httpx.Response(200, json={
                 "success": True,
@@ -128,7 +128,7 @@ class TestData:
         assert result["data"]["snapshots"][0]["bid_price"] == 0.60
 
     @respx.mock
-    def test_prices(self, client: ItoClient):
+    def test_prices(self, client: LtoClient):
         respx.get(f"{BASE}/data/prices").mock(
             return_value=httpx.Response(200, json={
                 "success": True,
@@ -142,7 +142,7 @@ class TestData:
 
 class TestBacktests:
     @respx.mock
-    def test_strategies(self, client: ItoClient):
+    def test_strategies(self, client: LtoClient):
         respx.get(f"{BASE}/backtests/atop/strategies").mock(
             return_value=httpx.Response(200, json={
                 "success": True, "data": {"strategies": [{"strategy_id": "wsc_crypto"}]}
@@ -152,7 +152,7 @@ class TestBacktests:
         assert result["data"]["strategies"][0]["strategy_id"] == "wsc_crypto"
 
     @respx.mock
-    def test_validate(self, client: ItoClient):
+    def test_validate(self, client: LtoClient):
         respx.post(f"{BASE}/backtests/atop/validate").mock(
             return_value=httpx.Response(200, json={
                 "success": True, "data": {"status": "validated"}
@@ -168,7 +168,7 @@ class TestBacktests:
         assert result["data"]["status"] == "validated"
 
     @respx.mock
-    def test_submit(self, client: ItoClient):
+    def test_submit(self, client: LtoClient):
         respx.post(f"{BASE}/backtests/atop").mock(
             return_value=httpx.Response(200, json={
                 "success": True, "data": {"run_id": "atop_123", "status": "accepted"}
@@ -183,7 +183,7 @@ class TestBacktests:
         assert result["data"]["run_id"] == "atop_123"
 
     @respx.mock
-    def test_get_result(self, client: ItoClient):
+    def test_get_result(self, client: LtoClient):
         respx.get(f"{BASE}/backtests/atop/atop_123").mock(
             return_value=httpx.Response(200, json={
                 "success": True, "data": {"run_id": "atop_123", "status": "succeeded", "metrics": {"pnl_usd": 100}}
@@ -195,50 +195,50 @@ class TestBacktests:
 
 class TestErrorHandling:
     @respx.mock
-    def test_401_raises_auth_error(self, client: ItoClient):
+    def test_401_raises_auth_error(self, client: LtoClient):
         respx.get(f"{BASE}/baskets").mock(
             return_value=httpx.Response(401, json={"message": "Invalid API key"})
         )
-        with pytest.raises(ItoAuthError) as exc_info:
+        with pytest.raises(LtoAuthError) as exc_info:
             client.baskets.list()
         assert exc_info.value.status_code == 401
 
     @respx.mock
-    def test_404_raises_not_found(self, client: ItoClient):
+    def test_404_raises_not_found(self, client: LtoClient):
         respx.get(f"{BASE}/markets/nonexistent").mock(
             return_value=httpx.Response(404, json={"message": "Market not found"})
         )
-        with pytest.raises(ItoNotFoundError):
+        with pytest.raises(LtoNotFoundError):
             client.markets.get("nonexistent")
 
     @respx.mock
-    def test_400_raises_validation_error(self, client: ItoClient):
+    def test_400_raises_validation_error(self, client: LtoClient):
         respx.get(f"{BASE}/data/orderbook").mock(
             return_value=httpx.Response(400, json={"message": "venue parameter is required"})
         )
-        with pytest.raises(ItoValidationError):
+        with pytest.raises(LtoValidationError):
             client.data.orderbook(venue="", market="x")
 
     @respx.mock
-    def test_429_raises_rate_limit_error(self, client: ItoClient):
+    def test_429_raises_rate_limit_error(self, client: LtoClient):
         respx.get(f"{BASE}/baskets").mock(
             return_value=httpx.Response(429, json={"message": "Rate limit exceeded"},
                                        headers={"Retry-After": "60"})
         )
-        with pytest.raises(ItoRateLimitError) as exc_info:
+        with pytest.raises(LtoRateLimitError) as exc_info:
             client.baskets.list()
         assert exc_info.value.retry_after == 60.0
 
 
 class TestClientLifecycle:
     def test_context_manager(self):
-        with ItoClient("ito_test") as client:
+        with LtoClient("ito_test") as client:
             assert client.baskets is not None
             assert client.markets is not None
             assert client.data is not None
             assert client.backtests is not None
 
     def test_repr(self):
-        client = ItoClient("ito_test")
-        assert "itomarkets.com" in repr(client)
+        client = LtoClient("ito_test")
+        assert "ltomarkets.com" in repr(client)
         client.close()

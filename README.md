@@ -1,21 +1,21 @@
-# ito-markets — Python SDK for Ito Markets
+# lto-markets — Python SDK for Lto Markets
 
-Thin, typed Python wrapper for the [Ito Markets public API](https://institutional.itomarkets.com/docs/public-api). Access prediction market baskets, individual market data, historical orderbook snapshots, and run backtests — all with a single `pip install`.
+Thin, typed Python wrapper for the [Lto Markets public API](https://institutional.ltomarkets.com/docs/public-api). Access prediction market baskets, individual market data, historical orderbook snapshots, and run backtests — all with a single `pip install`.
 
 ## Install
 
 ```bash
-pip install ito-markets
+pip install lto-markets
 # or with pandas support:
-pip install ito-markets[pandas]
+pip install lto-markets[pandas]
 ```
 
 ## Quick Start
 
 ```python
-from ito import ItoClient
+from lto import LtoClient
 
-client = ItoClient("ito_...")  # your API key from Settings
+client = LtoClient("ito_...")  # your API key from Settings
 
 # List all baskets
 baskets = client.baskets.list()
@@ -57,7 +57,7 @@ print(f"P&L: ${result['data']['metrics']['pnl_usd']:.2f}")
 
 ## API Key
 
-1. Go to [institutional.itomarkets.com](https://institutional.itomarkets.com)
+1. Go to [institutional.ltomarkets.com](https://institutional.ltomarkets.com)
 2. Sign up / log in
 3. Go to **Settings** -> generate an API key
 4. Use the key (starts with `ito_`) in the client constructor
@@ -107,15 +107,15 @@ print(f"P&L: ${result['data']['metrics']['pnl_usd']:.2f}")
 
 - **Typed**: Full type hints for IDE autocompletion
 - **Retries**: Automatic retry with exponential backoff on 429/5xx
-- **Errors**: Typed exceptions (`ItoAuthError`, `ItoRateLimitError`, etc.)
-- **Context manager**: `with ItoClient(...) as client:` for clean resource management
+- **Errors**: Typed exceptions (`LtoAuthError`, `LtoRateLimitError`, etc.)
+- **Context manager**: `with LtoClient(...) as client:` for clean resource management
 - **Lightweight**: Only dependency is `httpx`
 
 ## Development
 
 ```bash
-git clone https://github.com/Ito-Markets/ito-python.git
-cd ito-python
+git clone https://github.com/Lto-Markets/lto-python.git
+cd lto-python
 pip install -e ".[dev]"
 pytest
 ```

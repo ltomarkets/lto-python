@@ -7,15 +7,15 @@ from typing import Any
 
 import httpx
 
-from ito.exceptions import (
-    ItoAPIError,
-    ItoAuthError,
-    ItoNotFoundError,
-    ItoRateLimitError,
-    ItoValidationError,
+from lto.exceptions import (
+    LtoAPIError,
+    LtoAuthError,
+    LtoNotFoundError,
+    LtoRateLimitError,
+    LtoValidationError,
 )
 
-DEFAULT_BASE_URL = "https://itomarkets.com/api/v1"
+DEFAULT_BASE_URL = "https://ltomarkets.com/api/v1"
 DEFAULT_TIMEOUT = 30.0
 MAX_RETRIES = 3
 RETRY_BACKOFF_FACTOR = 1.0
@@ -40,7 +40,7 @@ class HttpTransport:
             base_url=self._base_url,
             headers={
                 "Authorization": f"Bearer {api_key}",
-                "User-Agent": "ito-python/0.1.0",
+                "User-Agent": "lto-python/0.1.0",
                 "Accept": "application/json",
             },
             timeout=timeout,
@@ -75,7 +75,7 @@ class HttpTransport:
                     if attempt < self._max_retries:
                         time.sleep(retry_after or (RETRY_BACKOFF_FACTOR * (2**attempt)))
                         continue
-                    raise ItoRateLimitError(
+                    raise LtoRateLimitError(
                         retry_after=retry_after,
                         status_code=429,
                         response_body=_safe_json(response),
@@ -93,7 +93,7 @@ class HttpTransport:
                     time.sleep(RETRY_BACKOFF_FACTOR * (2**attempt))
                     continue
 
-        raise ItoAPIError(
+        raise LtoAPIError(
             f"Request failed after {self._max_retries + 1} attempts: {last_exc}",
             status_code=None,
         )
@@ -103,26 +103,26 @@ class HttpTransport:
 
         if response.status_code == 401:
             msg = body.get("message", "Unauthorized") if body else "Unauthorized"
-            raise ItoAuthError(msg, status_code=401, response_body=body)
+            raise LtoAuthError(msg, status_code=401, response_body=body)
 
         if response.status_code == 403:
             msg = body.get("message", "Forbidden") if body else "Forbidden"
-            raise ItoAuthError(msg, status_code=403, response_body=body)
+            raise LtoAuthError(msg, status_code=403, response_body=body)
 
         if response.status_code == 404:
             msg = body.get("message", "Not found") if body else "Not found"
-            raise ItoNotFoundError(msg, status_code=404, response_body=body)
+            raise LtoNotFoundError(msg, status_code=404, response_body=body)
 
         if response.status_code == 400:
             msg = body.get("message", "Bad request") if body else "Bad request"
-            raise ItoValidationError(msg, status_code=400, response_body=body)
+            raise LtoValidationError(msg, status_code=400, response_body=body)
 
         if response.status_code >= 400:
             msg = body.get("message", f"HTTP {response.status_code}") if body else f"HTTP {response.status_code}"
-            raise ItoAPIError(msg, status_code=response.status_code, response_body=body)
+            raise LtoAPIError(msg, status_code=response.status_code, response_body=body)
 
         if body is None:
-            raise ItoAPIError(
+            raise LtoAPIError(
                 f"Non-JSON response (status {response.status_code})",
                 status_code=response.status_code,
             )

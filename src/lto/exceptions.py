@@ -1,12 +1,12 @@
-"""Exception hierarchy for the Ito SDK."""
+"""Exception hierarchy for the Lto SDK."""
 
 from __future__ import annotations
 
 from typing import Any
 
 
-class ItoAPIError(Exception):
-    """Base exception for all Ito API errors."""
+class LtoAPIError(Exception):
+    """Base exception for all Lto API errors."""
 
     def __init__(
         self,
@@ -22,11 +22,11 @@ class ItoAPIError(Exception):
         return f"{type(self).__name__}(status={self.status_code}, message={self.args[0]!r})"
 
 
-class ItoAuthError(ItoAPIError):
+class LtoAuthError(LtoAPIError):
     """401 Unauthorized — missing or invalid API key."""
 
 
-class ItoRateLimitError(ItoAPIError):
+class LtoRateLimitError(LtoAPIError):
     """429 Too Many Requests — rate limit exceeded."""
 
     def __init__(
@@ -39,9 +39,9 @@ class ItoRateLimitError(ItoAPIError):
         self.retry_after = retry_after
 
 
-class ItoNotFoundError(ItoAPIError):
+class LtoNotFoundError(LtoAPIError):
     """404 Not Found — resource does not exist."""
 
 
-class ItoValidationError(ItoAPIError):
+class LtoValidationError(LtoAPIError):
     """400 Bad Request — validation failed."""
