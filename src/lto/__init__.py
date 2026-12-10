@@ -10,9 +10,9 @@ from lto.exceptions import (
 )
 
 __all__ = [
-    "LtoClient",
     "LtoAPIError",
     "LtoAuthError",
+    "LtoClient",
     "LtoNotFoundError",
     "LtoRateLimitError",
     "LtoValidationError",

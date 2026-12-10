@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import json
 import time
 from typing import Any
 
 import httpx
+from typing_extensions import Self
 
 from lto.exceptions import (
     LtoAPIError,
@@ -132,10 +134,10 @@ class HttpTransport:
     def close(self) -> None:
         self._client.close()
 
-    def __enter__(self) -> "HttpTransport":
+    def __enter__(self) -> Self:
         return self
 
-    def __exit__(self, *_: Any) -> None:
+    def __exit__(self, *_: object) -> None:
         self.close()
 
 
@@ -158,5 +160,5 @@ def _parse_retry_after(response: httpx.Response) -> float | None:
 def _safe_json(response: httpx.Response) -> dict[str, Any] | None:
     try:
         return response.json()
-    except Exception:
+    except json.JSONDecodeError:
         return None

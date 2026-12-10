@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing_extensions import Self
+
 from lto._http import DEFAULT_BASE_URL, DEFAULT_TIMEOUT, MAX_RETRIES, HttpTransport
 from lto.resources.backtests import Backtests
 from lto.resources.baskets import Baskets
@@ -71,7 +73,7 @@ class LtoClient:
         """Close the underlying HTTP connection pool."""
         self._http.close()
 
-    def __enter__(self) -> "LtoClient":
+    def __enter__(self) -> Self:
         return self
 
     def __exit__(self, *_: object) -> None:

@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
-import pytest
 import httpx
+import pytest
 import respx
 
-from lto import LtoClient, LtoAuthError, LtoNotFoundError, LtoRateLimitError, LtoValidationError
-
+from lto import LtoAuthError, LtoClient, LtoNotFoundError, LtoRateLimitError, LtoValidationError
 
 BASE = "https://ltomarkets.com/api/v1"
 
